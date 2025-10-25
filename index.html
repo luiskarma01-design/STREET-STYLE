@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STREET STYLE | Tienda Urbana</title>
+  <meta name="description" content="STREET STYLE — Moda urbana, hoodies, gorras y busos oversize."/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --negro:#1A1A1A;
+      --blanco:#F8F8F8;
+      --naranja:#FF6B35;
+      --gris:#808080;
+      --menta:#7CFFC4;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter', sans-serif;
+      background-color:var(--negro);
+      color:var(--blanco);
+      padding:20px;
+      text-align:center;
+    }
+    header{
+      background:var(--negro);
+      border-bottom:2px solid var(--gris);
+      padding-bottom:16px;
+      margin-bottom:24px;
+    }
+    h1{
+      font-family:'Bebas Neue', sans-serif;
+      font-size:3rem;
+      letter-spacing:2px;
+      color:var(--naranja);
+      margin-bottom:4px;
+    }
+    p.slogan{color:var(--gris);margin-bottom:12px;}
+    select{
+      background:var(--blanco);
+      color:var(--negro);
+      border:1px solid var(--gris);
+      border-radius:6px;
+      padding:6px 10px;
+      font-weight:600;
+    }
+
+    #productos{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;
+      margin-top:20px;
+    }
+    .producto{
+      background:var(--blanco);
+      border:1px solid var(--gris);
+      border-radius:10px;
+      color:var(--negro);
+      padding:12px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+    }
+    .producto img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:8px;
+      background:#ddd;
+    }
+    .producto h3{font-size:1.1rem;margin:8px 0;color:var(--negro);}
+    .producto p{font-weight:600;color:var(--naranja);}
+    .button{
+      background:var(--naranja);
+      border:none;
+      color:var(--blanco);
+      padding:8px;
+      border-radius:6px;
+      cursor:pointer;
+      margin-top:6px;
+      transition:background .2s;
+    }
+    .button:hover{background:#FF5722;}
+    .badge{
+      background:var(--menta);
+      color:var(--negro);
+      font-size:.8rem;
+      padding:2px 6px;
+      border-radius:4px;
+      margin-top:4px;
+      align-self:center;
+    }
+
+    /* Carrito */
+    .carrito{
+      background:var(--blanco);
+      color:var(--negro);
+      border-radius:12px;
+      padding:16px;
+      margin-top:40px;
+      text-align:left;
+      display:inline-block;
+      width:100%;
+      max-width:600px;
+    }
+    .carrito h2{
+      font-family:'Bebas Neue', sans-serif;
+      color:var(--naranja);
+      font-size:1.8rem;
+      margin-bottom:10px;
+    }
+    #lista-carrito{list-style:none;padding:0;margin:0;}
+    #lista-carrito li{
+      border-bottom:1px solid #ddd;
+      padding:8px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .qty{display:flex;align-items:center;gap:6px;}
+    .qty button{
+      border:1px solid var(--gris);
+      background:transparent;
+      color:var(--negro);
+      border-radius:4px;
+      padding:2px 6px;
+      cursor:pointer;
+    }
+    .remove{
+      background:var(--naranja);
+      color:var(--blanco);
+      border:none;
+      border-radius:4px;
+      padding:4px 8px;
+      cursor:pointer;
+    }
+    .totales p{margin:6px 0;font-weight:600;}
+    .acciones{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;}
+    .vaciar{
+      background:var(--gris);
+      border:none;
+      color:var(--blanco);
+      padding:8px 12px;
+      border-radius:6px;
+      cursor:pointer;
+    }
+    .finalizar{
+      background:var(--naranja);
+      border:none;
+      color:var(--blanco);
+      padding:8px 12px;
+      border-radius:6px;
+      cursor:pointer;
+    }
+    .pago{
+      background:#f2f2f2;
+      border-radius:8px;
+      margin-top:14px;
+      padding:10px;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>STREET STYLE</h1>
+    <p class="slogan">Moda urbana — tu estilo, tus reglas 🧢</p>
+    <label for="categoria">Filtrar por categoría:</label>
+    <select id="categoria">
+      <option value="todos">Todos</option>
+      <option value="Hoodies">Hoodies</option>
+      <option value="Gorras">Gorras</option>
+      <option value="Busos">Busos</option>
+    </select>
+  </header>
+
+  <main id="main">
+    <section id="productos"></section>
+
+    <section class="carrito">
+      <h2>🧾 Carrito de Compras</h2>
+      <ul id="lista-carrito"></ul>
+
+      <div class="totales">
+        <p>Subtotal: <span id="subtotal-text">$0</span></p>
+        <p>Impuestos: <span id="impuestos-text">$0</span></p>
+        <p>Total: <strong id="total-text">$0</strong></p>
+      </div>
+
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar">🧼 Vaciar</button>
+        <button id="btn-finalizar" class="finalizar">✅ Finalizar</button>
+      </div>
+
+      <div class="pago">
+        <div id="paypal-button-container" style="display:none;margin-top:8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP"></script>
+  <script>
+    const MONEDA='COP', LOCALE='es-CO';
+    const productos=[
+      {id:1,nombre:"Hoodie 'Black Street'",precio:120000,categoria:"Hoodies",img:"https://kelme.nl/wp-content/uploads/2023/01/Street-hoodie-zwart.jpg"},
+      {id:2,nombre:"Hoodie 'Retro Gray'",precio:115000,categoria:"Hoodies",img:"https://th.bing.com/th/id/R.c3b9bfd34989348d6450b1a706c46e8d?rik=VyaN1pUdRkm9gw&pid=ImgRaw&r=0"},
+      {id:3,nombre:"Gorra 'NYC Flat'",precio:75000,categoria:"Gorras",img:"https://tse4.mm.bing.net/th/id/OIP.wDqtf44gBLyauQPkHCPDyAAAAA?rs=1&pid=ImgDetMain"},
+      {id:4,nombre:"Gorra 'Classic White'",precio:70000,categoria:"Gorras",img:"https://tse2.mm.bing.net/th/id/OIP.BIlkVkGZPqXbW_B6hUpJhAHaHa?rs=1&pid=ImgDetMain"},
+      {id:5,nombre:"Buso Oversize 'Storm'",precio:95000,categoria:"Busos",img:"https://i.pinimg.com/736x/96/8b/ae/968baed18c33382f4c13f451a9e05a10.jpg"}
+    ];
+
+    let carrito=new Map();
+    const el={
+      contProds:document.getElementById('productos'),
+      lista:document.getElementById('lista-carrito'),
+      subtotal:document.getElementById('subtotal-text'),
+      impuestos:document.getElementById('impuestos-text'),
+      total:document.getElementById('total-text'),
+      select:document.getElementById('categoria'),
+      vaciar:document.getElementById('btn-vaciar'),
+      finalizar:document.getElementById('btn-finalizar'),
+      paypal:document.getElementById('paypal-button-container')
+    };
+    const money=new Intl.NumberFormat(LOCALE,{style:'currency',currency:MONEDA});
+
+    function renderProductos(lista){
+      el.contProds.innerHTML='';
+      lista.forEach(p=>{
+        const card=document.createElement('div');
+        card.className='producto';
+        card.innerHTML=`
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>${money.format(p.precio)}</p>
+          <button class="button" data-add="${p.id}">Agregar al carrito</button>`;
+        el.contProds.appendChild(card);
+      });
+    }
+
+    function filtrar(){
+      const val=el.select.value;
+      const data=val==='todos'?productos:productos.filter(p=>p.categoria===val);
+      renderProductos(data);
+    }
+
+    function persist(){localStorage.setItem('carrito',JSON.stringify(Array.from(carrito.entries())));}
+    function load(){const data=localStorage.getItem('carrito');if(data)carrito=new Map(JSON.parse(data));}
+
+    function totales(){
+      const subtotal=[...carrito.values()].reduce((a,i)=>a+i.precio*i.cantidad,0);
+      const impuestos=subtotal*0.00;
+      const total=subtotal+impuestos;
+      return {subtotal,impuestos,total};
+    }
+
+    function pintarCarrito(){
+      el.lista.innerHTML='';
+      carrito.forEach(it=>{
+        const li=document.createElement('li');
+        li.innerHTML=`
+          <span>${it.nombre}</span>
+          <div class="qty">
+            <button data-dec="${it.id}">−</button>
+            <span>${it.cantidad}</span>
+            <button data-inc="${it.id}">+</button>
+            <button class="remove" data-del="${it.id}">❌</button>
+          </div>`;
+        el.lista.appendChild(li);
+      });
+      const {subtotal,impuestos,total}=totales();
+      el.subtotal.textContent=money.format(subtotal);
+      el.impuestos.textContent=money.format(impuestos);
+      el.total.textContent=money.format(total);
+      el.paypal.style.display=total>0?'block':'none';
+      renderPayPal(total);
+    }
+
+    function add(id){const p=productos.find(x=>x.id===id);if(!p)return;
+      const it=carrito.get(id);if(it)it.cantidad++;else carrito.set(id,{...p,cantidad:1});
+      persist();pintarCarrito();}
+    function dec(id){const it=carrito.get(id);if(!it)return;it.cantidad--;if(it.cantidad<=0)carrito.delete(id);persist();pintarCarrito();}
+    function del(id){carrito.delete(id);persist();pintarCarrito();}
+
+    function renderPayPal(total){
+      if(!window.paypal)return;
+      el.paypal.innerHTML='';
+      if(total<=0)return;
+      paypal.Buttons({
+        createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:total.toFixed(2),currency_code:MONEDA}}]}),
+        onApprove:(data,actions)=>actions.order.capture().then(()=>{
+          alert('✅ ¡Gracias por tu compra StreetStyle!');
+          carrito.clear();persist();pintarCarrito();
+        })
+      }).render('#paypal-button-container');
+    }
+
+    document.addEventListener('click',e=>{
+      const addBtn=e.target.closest('[data-add]');if(addBtn)add(+addBtn.dataset.add);
+      const inc=e.target.closest('[data-inc]');if(inc)add(+inc.dataset.inc);
+      const decBtn=e.target.closest('[data-dec]');if(decBtn)dec(+decBtn.dataset.dec);
+      const delBtn=e.target.closest('[data-del]');if(delBtn)del(+delBtn.dataset.del);
+    });
+    el.select.addEventListener('change',filtrar);
+    el.vaciar.addEventListener('click',()=>{if(confirm('¿Vaciar carrito?')){carrito.clear();persist();pintarCarrito();}});
+    el.finalizar.addEventListener('click',()=>{if(carrito.size===0)return alert('Carrito vacío');alert('🧢 Pedido confirmado');carrito.clear();persist();pintarCarrito();});
+
+    (function init(){renderProductos(productos);load();pintarCarrito();})();
+  </script>
+</body>
+</html>
